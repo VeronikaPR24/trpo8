@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\ТРПО\\практика 8\\практика 8\\практика 8.csproj": {}
+    "D:\\ТРПО\\практика 9\\практика 8\\практика 8.csproj": {}
   },
   "projects": {
-    "D:\\ТРПО\\практика 8\\практика 8\\практика 8.csproj": {
+    "D:\\ТРПО\\практика 9\\практика 8\\практика 8.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\ТРПО\\практика 8\\практика 8\\практика 8.csproj",
+        "projectUniqueName": "D:\\ТРПО\\практика 9\\практика 8\\практика 8.csproj",
         "projectName": "практика 8",
-        "projectPath": "D:\\ТРПО\\практика 8\\практика 8\\практика 8.csproj",
+        "projectPath": "D:\\ТРПО\\практика 9\\практика 8\\практика 8.csproj",
         "packagesPath": "C:\\Users\\veron\\.nuget\\packages\\",
-        "outputPath": "D:\\ТРПО\\практика 8\\практика 8\\obj\\",
+        "outputPath": "D:\\ТРПО\\практика 9\\практика 8\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -3,7 +3,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System;
+using System.Collections.Concurrent;
+using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using практика_8.Controllers;
 using практика_8.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,11 +36,31 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
         ),
         ClockSkew = TimeSpan.Zero
     };
+
+    options.Events = new JwtBearerEvents
+    {
+        OnTokenValidated = async context =>
+        {
+            var jti = context.Principal?.FindFirst(JwtRegisteredClaimNames.Jti)?.Value;
+            if (string.IsNullOrEmpty(jti))
+            {
+                context.Fail("¬ JWT отсутствует jti");
+                return;
+            }
+
+            var revokedService = context.HttpContext.RequestServices.GetRequiredService<RevokedController>();
+            if (await revokedService.IsTokenRevokedAsync(jti))
+            {
+                context.Fail("JWT отозван");
+            }
+        }
+    };
 });
 
 builder.Services.AddDbContext<JwtBdContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddSingleton<List<User>>();
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.AddSingleton<ConcurrentDictionary<string, DateTime>>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
